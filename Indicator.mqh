@@ -680,7 +680,7 @@ class Indicator : public IndicatorBase {
   /**
    * Sets indicator's params.
    */
-  void SetParams(IndicatorParams& _iparams) { iparams = _iparams; }
+  void SetParams(const IndicatorParams& _iparams) { iparams = _iparams; }
 
   /**
    * Sets indicator's symbol.
