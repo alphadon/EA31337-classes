@@ -119,7 +119,7 @@ class Dict : public DictBase<K, V> {
   V operator[](K key) {
     if (_mode == DictModeList) return GetSlot((unsigned int)key).value;
 
-    int position;
+    unsigned int position;
     DictSlot<K, V>* slot = GetSlotByKey(_DictSlots_ref, key, position);
 
     if (!slot) return (V)NULL;
