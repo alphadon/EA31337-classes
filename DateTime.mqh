@@ -61,8 +61,8 @@ class DateTime {
    * Class constructor.
    */
   DateTime() { TimeToStruct(TimeCurrent(), dt_curr); }
-  DateTime(const DateTimeEntry &_dt) { dt_curr = _dt; }
-  DateTime(const MqlDateTime &_dt) { dt_curr = _dt; }
+  DateTime(const DateTimeEntry &_dt) { dt_curr.Set(_dt); }
+  DateTime(const MqlDateTime &_dt) { dt_curr.Set(_dt); }
   DateTime(datetime _dt) { dt_curr.Set(_dt); }
 
   /**
@@ -171,7 +171,7 @@ class DateTime {
   /**
    * Sets the new DateTimeEntry struct.
    */
-  void SetEntry(const DateTimeEntry &_dt) { dt_curr = _dt; }
+  void SetEntry(const DateTimeEntry &_dt) { dt_curr.Set(_dt); }
 
   /* Dynamic methods */
 

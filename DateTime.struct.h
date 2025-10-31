@@ -301,7 +301,14 @@ struct DateTimeEntry : MqlDateTime {
   }
   // Set date and time.
   void Set(const MqlDateTime& _time) {
-    THIS_REF = _time;
+    year = _time.year;
+    mon = _time.mon;
+    day = _time.day;
+    hour = _time.hour;
+    min = _time.min;
+    sec = _time.sec;
+    day_of_week = _time.day_of_week;
+    day_of_year = _time.day_of_year;
     // @fixit Should also set day of week.
   }
   void SetDayOfMonth(int _value) {
