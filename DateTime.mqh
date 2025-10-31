@@ -61,8 +61,28 @@ class DateTime {
    * Class constructor.
    */
   DateTime() { TimeToStruct(TimeCurrent(), dt_curr); }
-  DateTime(const DateTimeEntry &_dt) { dt_curr.Set(_dt); }
-  DateTime(const MqlDateTime &_dt) { dt_curr.Set(_dt); }
+  DateTime(const DateTimeEntry &_dt) {
+    dt_curr.year = _dt.year;
+    dt_curr.mon = _dt.mon;
+    dt_curr.day = _dt.day;
+    dt_curr.hour = _dt.hour;
+    dt_curr.min = _dt.min;
+    dt_curr.sec = _dt.sec;
+    dt_curr.day_of_week = _dt.day_of_week;
+    dt_curr.day_of_year = _dt.day_of_year;
+    dt_curr.week_of_year = _dt.week_of_year;
+  }
+  DateTime(const MqlDateTime &_dt) {
+    dt_curr.year = _dt.year;
+    dt_curr.mon = _dt.mon;
+    dt_curr.day = _dt.day;
+    dt_curr.hour = _dt.hour;
+    dt_curr.min = _dt.min;
+    dt_curr.sec = _dt.sec;
+    dt_curr.day_of_week = _dt.day_of_week;
+    dt_curr.day_of_year = _dt.day_of_year;
+    dt_curr.week_of_year = 0;
+  }
   DateTime(datetime _dt) { dt_curr.Set(_dt); }
 
   /**
@@ -171,7 +191,17 @@ class DateTime {
   /**
    * Sets the new DateTimeEntry struct.
    */
-  void SetEntry(const DateTimeEntry &_dt) { dt_curr.Set(_dt); }
+  void SetEntry(const DateTimeEntry &_dt) {
+    dt_curr.year = _dt.year;
+    dt_curr.mon = _dt.mon;
+    dt_curr.day = _dt.day;
+    dt_curr.hour = _dt.hour;
+    dt_curr.min = _dt.min;
+    dt_curr.sec = _dt.sec;
+    dt_curr.day_of_week = _dt.day_of_week;
+    dt_curr.day_of_year = _dt.day_of_year;
+    dt_curr.week_of_year = _dt.week_of_year;
+  }
 
   /* Dynamic methods */
 
