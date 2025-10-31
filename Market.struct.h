@@ -52,7 +52,7 @@ struct MarketTimeForex : DateTimeEntry {
   // Constructors.
   MarketTimeForex() { Set(::TimeGMT()); }
   MarketTimeForex(datetime _time_gmt) { Set(_time_gmt); }
-  MarketTimeForex(MqlDateTime &_dt_gmt) { Set(_dt_gmt); }
+  MarketTimeForex(const MqlDateTime &_dt_gmt) { Set(_dt_gmt); }
   // State methods.
   /* Getters */
   bool CheckHours(unsigned int _hours_enums) {
