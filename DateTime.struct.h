@@ -232,7 +232,7 @@ struct DateTimeEntry : MqlDateTime {
   // Struct constructors.
   DateTimeEntry() { Set(); }
   DateTimeEntry(datetime _dt) { Set(_dt); }
-  DateTimeEntry(MqlDateTime& _dt) {
+  DateTimeEntry(const MqlDateTime& _dt) {
     Set(_dt);
 #ifndef __MQL__
     throw NotImplementedException();
@@ -300,7 +300,7 @@ struct DateTimeEntry : MqlDateTime {
     // @fixit Should also set day of week.
   }
   // Set date and time.
-  void Set(MqlDateTime& _time) {
+  void Set(const MqlDateTime& _time) {
     THIS_REF = _time;
     // @fixit Should also set day of week.
   }
