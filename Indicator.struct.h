@@ -58,6 +58,14 @@ struct IndicatorDataEntryValue {
   unsigned char flags;
   IndicatorDataEntryTypelessValue value;
 
+  // Constructors (MetaEditor 5370+ deprecation fix).
+  IndicatorDataEntryValue() : flags(0) {}
+  IndicatorDataEntryValue(double _value) : flags(0) { Set(_value); }
+  IndicatorDataEntryValue(float _value) : flags(0) { Set(_value); }
+  IndicatorDataEntryValue(int _value) : flags(0) { Set(_value); }
+  IndicatorDataEntryValue(unsigned int _value) : flags(0) { Set(_value); }
+  IndicatorDataEntryValue(long _value) : flags(0) { Set(_value); }
+
   // Returns type of the value.
   ENUM_DATATYPE GetDataType() { return (ENUM_DATATYPE)((flags & 0xF0) >> 4); }
 

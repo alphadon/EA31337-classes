@@ -46,6 +46,11 @@ class DictObjectIterator : public DictIteratorBase<K, V> {
    */
   DictObjectIterator(const DictObjectIterator& right) : DictIteratorBase(right) {}
 
+  /**
+   * Constructor from base iterator (MetaEditor 5370+ compatibility).
+   */
+  DictObjectIterator(const DictIteratorBase<K, V>& right) : DictIteratorBase(right) {}
+
   V* Value() { return &_dict.GetSlot(_slotIdx).value; }
 };
 

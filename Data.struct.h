@@ -126,6 +126,27 @@ struct DataParamEntry : public MqlParam {
     string_value = _string_value;
   }
   DataParamEntry(const DataParamEntry &_r) { ASSIGN_TO_THIS(MqlParam, _r); }
+  // Constructor for long type (MetaEditor 5370+ deprecation fix).
+  DataParamEntry(long _value) {
+    type = TYPE_LONG;
+    integer_value = _value;
+    double_value = 0.0;
+    string_value = "";
+  }
+  // Constructor for string type (MetaEditor 5370+ deprecation fix).
+  DataParamEntry(string _value) {
+    type = TYPE_STRING;
+    integer_value = 0;
+    double_value = 0.0;
+    string_value = _value;
+  }
+  // Constructor for double type (MetaEditor 5370+ deprecation fix).
+  DataParamEntry(double _value) {
+    type = TYPE_DOUBLE;
+    integer_value = 0;
+    double_value = _value;
+    string_value = "";
+  }
   // Struct operators.
   void operator=(const bool _value) {
     type = TYPE_BOOL;

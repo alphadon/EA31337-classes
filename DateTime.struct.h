@@ -246,6 +246,18 @@ struct DateTimeEntry : MqlDateTime {
     throw NotImplementedException();
 #endif
   }
+  // Assignment operator for MqlDateTime compatibility (MetaEditor 5370+ requirement).
+  void operator=(const MqlDateTime& _dt) {
+    year = _dt.year;
+    mon = _dt.mon;
+    day = _dt.day;
+    hour = _dt.hour;
+    min = _dt.min;
+    sec = _dt.sec;
+    day_of_week = _dt.day_of_week;
+    day_of_year = _dt.day_of_year;
+    week_of_year = 0;
+  }
   // Getters.
   int GetDayOfMonth() { return day; }
   int GetDayOfWeek() {

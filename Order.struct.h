@@ -929,6 +929,26 @@ struct OrderStatic {
  */
 struct MqlTradeRequestProxy : MqlTradeRequest {
   MqlTradeRequestProxy(MqlTradeRequest &r) { THIS_REF = r; }
+  // Assignment operator for MetaEditor 5370+ compatibility.
+  void operator=(const MqlTradeRequest &r) {
+    action = r.action;
+    magic = r.magic;
+    order = r.order;
+    symbol = r.symbol;
+    volume = r.volume;
+    price = r.price;
+    stoplimit = r.stoplimit;
+    sl = r.sl;
+    tp = r.tp;
+    deviation = r.deviation;
+    type = r.type;
+    type_filling = r.type_filling;
+    type_time = r.type_time;
+    expiration = r.expiration;
+    comment = r.comment;
+    position = r.position;
+    position_by = r.position_by;
+  }
 
   SerializerNodeType Serialize(Serializer &s) {
     s.PassEnum(THIS_REF, "action", action);
@@ -959,6 +979,19 @@ struct MqlTradeRequestProxy : MqlTradeRequest {
  */
 struct MqlTradeResultProxy : MqlTradeResult {
   MqlTradeResultProxy(MqlTradeResult &r) { THIS_REF = r; }
+  // Assignment operator for MetaEditor 5370+ compatibility.
+  void operator=(const MqlTradeResult &r) {
+    retcode = r.retcode;
+    deal = r.deal;
+    order = r.order;
+    volume = r.volume;
+    price = r.price;
+    bid = r.bid;
+    ask = r.ask;
+    comment = r.comment;
+    request_id = r.request_id;
+    retcode_external = r.retcode_external;
+  }
 
   SerializerNodeType Serialize(Serializer &s) {
     s.Pass(THIS_REF, "retcode", retcode);

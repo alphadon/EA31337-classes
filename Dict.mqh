@@ -46,6 +46,11 @@ class DictIterator : public DictIteratorBase<K, V> {
    * Copy constructor.
    */
   DictIterator(const DictIterator& right) : DictIteratorBase(right) {}
+
+  /**
+   * Constructor from base iterator (MetaEditor 5370+ compatibility).
+   */
+  DictIterator(const DictIteratorBase<K, V>& right) : DictIteratorBase(right) {}
 };
 
 /**
