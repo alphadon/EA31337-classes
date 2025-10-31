@@ -63,14 +63,15 @@ struct SimpleRef {
   /**
    * Makes a reference to the given object.
    */
-  void operator=(X* _ptr) {
+  X* operator=(X* _ptr) {
     if (ptr_object == _ptr) {
       // Assigning the same object.
-      return;
+      return ptr_object;
     }
     Unset();
 
     ptr_object = _ptr;
+    return ptr_object;
   }
 
   /**

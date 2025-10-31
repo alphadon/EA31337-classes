@@ -193,7 +193,7 @@ class color {
 
 // GetPointer(ptr).
 #ifndef __MQL__
-unsigned int GetPointer(void* _ptr) { return (unsigned int)_ptr; }
+size_t GetPointer(void* _ptr) { return (size_t)_ptr; }
 #endif
 
 // MQL defines.
